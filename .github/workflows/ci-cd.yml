@@ -43,22 +43,22 @@ jobs:
           pip install -r requirements.txt
 
       # -----------------------------
-      # Django checks
+      # Django check
       # -----------------------------
       - name: Django check
-        run: |
-          python manage.py check
+        working-directory: myproject
+        run: python manage.py check
 
       # -----------------------------
       # Run migrations
       # -----------------------------
       - name: Run migrations
-        run: |
-          python manage.py migrate --noinput
+        working-directory: myproject
+        run: python manage.py migrate --noinput
 
       # -----------------------------
       # Run tests
       # -----------------------------
       - name: Run tests
-        run: |
-          python manage.py test
+        working-directory: myproject
+        run: python manage.py test
