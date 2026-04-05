@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+      {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <h1>Hii i am todo list</h1>
+
+<form method="get">
+    {% csrf_token %}
+  <label>Search</label>
+  <input type="text" name="q" value="{{ request.GET.q }}" placeholder="Search product">
+  <input type="submit" value="Apply">
+</form>
+
+
+
+    <form method="post">
+         {% csrf_token %}
+        <input type="text" placeholder="Enter something" name="content">
+        <input type="submit" value="Add">
+    </form>
+
+ <table>
+    <tr>
+        <th>content</th>
+    </tr>
+    {% for i in todos %}
+    <tr>
+        <td>{{ i.content }}</td>
+    </tr>
+    {% endfor %}
+</table>
+    
+</body>
+</html>

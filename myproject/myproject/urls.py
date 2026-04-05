@@ -16,9 +16,17 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from product.views import product
-
+from product.views import product,home,delete,update_item
+from todolist.views import todolist
+from django.conf import settings
+from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path("product/",product,name="product")
+    path("product/",product,name="product"),
+    path("home/",home,name="home"),
+    path("delete/<int:pk>/",delete,name="delete"),
+    path("update/<int:pk>/",update_item,name="update"),
+    path("todo/",todolist,name="todo")
 ]
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
